@@ -346,6 +346,477 @@
       </div>
 
       <label class="full-width-label">
+        Comments / Strengths / Next Steps for Improvement
+        <select class="course-comments">
+          <option value="">Select a comment</option>
+
+          <optgroup label="Excellent (All or Mostly E)">
+            <option value="Demonstrates excellent learning skills and work habits. Consistently responsible, organized, independent, and engaged in learning.">
+              Demonstrates excellent learning skills and work habits. Consistently responsible, organized, independent, and engaged in learning.
+            </option>
+            <option value="Consistently demonstrates responsibility, initiative, and self-regulation.">
+              Consistently demonstrates responsibility, initiative, and self-regulation.
+            </option>
+            <option value="Exceeds expectations in all areas of learning skills and work habits.">
+              Exceeds expectations in all areas of learning skills and work habits.
+            </option>
+          </optgroup>
+
+          <optgroup label="Excellent / Good Mix (E-G)">
+            <option value="Demonstrates strong learning skills and work habits. Consistently meets expectations and contributes positively to the learning environment.">
+              Demonstrates strong learning skills and work habits. Consistently meets expectations and contributes positively to the learning environment.
+            </option>
+          </optgroup>
+
+          <optgroup label="Good (Mostly G)">
+            <option value="Demonstrates good learning skills and work habits. Works responsibly, collaborates effectively, and responds well to feedback.">
+              Demonstrates good learning skills and work habits. Works responsibly, collaborates effectively, and responds well to feedback.
+            </option>
+            <option value="Demonstrates positive learning skills and work habits.">
+              Demonstrates positive learning skills and work habits.
+            </option>
+            <option value="Meets expectations for responsibility, organization, and collaboration.">
+              Meets expectations for responsibility, organization, and collaboration.
+            </option>
+          </optgroup>
+
+          <optgroup label="Good / Satisfactory Mix (G-S)">
+            <option value="Demonstrates developing learning skills and work habits. Continued focus on organization and self-regulation will support further growth.">
+              Demonstrates developing learning skills and work habits. Continued focus on organization and self-regulation will support further growth.
+            </option>
+          </optgroup>
+
+          <optgroup label="Satisfactory (Mostly S)">
+            <option value="Demonstrates satisfactory learning skills and work habits. Continued effort and consistency will support academic success and further growth.">
+              Demonstrates satisfactory learning skills and work habits. Continued effort and consistency will support academic success and further growth.
+            </option>
+          </optgroup>
+
+          <optgroup label="Good / Needs Improvement Mix (G-N)">
+            <option value="Demonstrates some positive learning habits; however, greater consistency in organization, responsibility, and task completion is needed.">
+              Demonstrates some positive learning habits; however, greater consistency in organization, responsibility, and task completion is needed.
+            </option>
+          </optgroup>
+
+          <optgroup label="Needs Improvement (Mostly N)">
+            <option value="Requires improvement and support in learning skills and work habits. Greater responsibility, attention to organization, and self-regulation is encouraged.">
+              Requires improvement and support in learning skills and work habits. Greater responsibility, attention to organization, and self-regulation is encouraged.
+            </option>
+          </optgroup>
+
+          <optgroup label="Improvement Shown">
+            <option value="Has shown improvement in learning skills and work habits. Continued effort will support ongoing success.">
+              Has shown improvement in learning skills and work habits. Continued effort will support ongoing success.
+            </option>
+          </optgroup>
+        </select>
+      </label>
+
+      <h4>Learning Skills</h4>
+
+      <div class="form-grid learning-grid">
+        <label>
+          Responsibility
+          <select class="responsibility">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+
+        <label>
+          Organization
+          <select class="organization">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+
+        <label>
+          Independent Work
+          <select class="independent-work">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+
+        <label>
+          Collaboration
+          <select class="collaboration">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+
+        <label>
+          Initiative
+          <select class="initiative">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+
+        <label>
+          Self-Regulation
+          <select class="self-regulation">
+            <option value="E">E - Excellent</option>
+            <option value="G">G - Good</option>
+            <option value="S">S - Satisfactory</option>
+            <option value="N">N - Needs Improvement</option>
+          </select>
+        </label>
+      </div>
+    </div> 
+  </template>
+<button type="button" id="saveBtn">
+  Save to Firebase
+</button>
+  <script src="script.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDuJUj9KQ601F3_xLXOK-C6hoLqJbBgwdo",
+    authDomain: "dewey-report-system.firebaseapp.com",
+    projectId: "dewey-report-system",
+    storageBucket: "dewey-report-system.firebasestorage.app",
+    messagingSenderId: "91278331489",
+    appId: "1:91278331489:web:011de75a1fae06352a6420",
+    measurementId: "G-Y1TVLLP0RD"
+  }; 
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  console.log("Firebase connected successfully!");
+</script>
+</body>
+</html>
+
+ 
+          <input type="text" id="studentGrade" placeholder="e.g. 11" />
+        </label>
+
+        <label>
+          Date
+          <input type="date" id="reportDate" />
+        </label>
+
+        <label>
+  Report Period
+  <select id="reportPeriod">
+    <option value="Term 1">Term 1</option>
+    <option value="Term 2">Term 2</option>
+    <option value="Term 3">Term 3</option>
+    <option value="Term 4">Term 4</option>
+  </select>
+</label>
+
+<label>
+  Report Type
+  <select id="reportType">
+    <option value="Midterm">Midterm</option>
+    <option value="Final">Final</option>
+  </select>
+</label>
+
+        <label>
+          Current Term Student Average
+          <input type="text" id="studentAverage" placeholder="e.g. 85.5" />
+        </label>
+      </div>
+
+      <hr />
+
+      <div class="section-title-row">
+        <h2>Course Information</h2>
+        <button type="button" id="addCourseBtn">+ Add Course</button>
+      </div>
+
+      <div id="coursesContainer">
+        <!-- Courses will be added here by script.js -->
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="generateBtn">Generate Report Card</button>
+        <button type="button" id="printBtn">Export PDF / Print</button>
+      </div>
+    </section>
+
+
+    <!-- RIGHT SIDE: REPORT CARD PREVIEW -->
+    <section class="preview-panel">
+      <div id="reportCard" class="report-card">
+
+        <!-- HEADER -->
+        <div class="report-header">
+          <div class="logo-box">
+            <img src="images/logo.png" alt="Dewey Institute Logo" class="school-logo" />
+          </div>
+
+          <div class="report-title">
+            <h2>Dewey Institute</h2>
+            <p>2025-2026 &nbsp; <span id="previewHeaderTerm">Term 1</span></p>
+            <p id="previewReportType">Midterm</p>
+            <p>Report Card</p>
+          </div>
+
+          <div class="school-info">
+            <p>119 Wellington Street</p>
+            <p>Bracebridge, ON, Canada P1L 1E2</p>
+            <p>Tel: (705) 990-2030</p>
+            <p>email: info@deweyinstitute.com</p>
+            <p>http://www.deweyinstitute.com</p>
+          </div>
+        </div>
+
+        <!-- STUDENT INFO TABLE -->
+        <table class="student-info-table">
+          <tr>
+            <td>
+              <p>Student name: <span id="previewStudentName"></span></p>
+              <p>Student OEN: <span id="previewStudentOEN"></span></p>
+              <p>Grade: <span id="previewStudentGrade"></span></p>
+            </td>
+
+            <td>
+              <p>Date: <span id="previewDate"></span></p>
+              <p>Principal: &nbsp;&nbsp;&nbsp;&nbsp; Craig Shelswell</p>
+              <p>Report Period: <span id="previewReportPeriod"></span></p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- COURSE TABLE -->
+        <table class="course-report-table">
+          <thead>
+            <tr>
+              <th rowspan="2" class="course-column">Course</th>
+              <th rowspan="2" class="vertical-header">Percentage Grade</th>
+              <th rowspan="2" class="vertical-header">Course Median</th>
+              <th rowspan="2" class="vertical-header">Credit Earned</th>
+              <th rowspan="2" class="comments-column">
+                Comments<br />
+                <span>Strengths/Next Steps for Improvement</span>
+              </th>
+              <th colspan="2">Attendance</th>
+              <th rowspan="2" class="vertical-header">Responsibility</th>
+              <th rowspan="2" class="vertical-header">Organization</th>
+              <th rowspan="2" class="vertical-header">Independent Work</th>
+              <th rowspan="2" class="vertical-header">Collaboration</th>
+              <th rowspan="2" class="vertical-header">Initiative</th>
+              <th rowspan="2" class="vertical-header">Self-Regulation</th>
+            </tr>
+
+            <tr>
+              <th>Classes Missed<br />Total Classes</th>
+              <th>Lates</th>
+            </tr>
+          </thead>
+
+          <tbody id="previewCourseRows">
+            <!-- Course rows will be generated here -->
+          </tbody>
+        </table>
+
+        <!-- FOOTER -->
+        <div class="report-footer-top">
+          <p>
+            Current Term Student Average:
+            <span id="previewStudentAverage"></span>
+          </p>
+
+          <p>
+            Learning Skills:
+            E - Excellent &nbsp;&nbsp;
+            G - Good &nbsp;&nbsp;
+            S - Satisfactory &nbsp;&nbsp;
+            N - Needs Improvement
+          </p>
+        </div>
+
+        <div class="report-bottom">
+          <div class="signature-section">
+            <img src="images/signature.png" alt="Principal Signature" class="signature-img" />
+            <div class="signature-line"></div>
+            <p>Principal's Signature</p>
+          </div>
+
+          <p class="report-note">
+            To parents or guardians and students: This copy of the report card should be kept for reference.
+            The original or an exact copy has been placed in the student's Ontario Student Record (OSR)
+            folder and will be retained for five years after the student leaves the school.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- COURSE FORM TEMPLATE -->
+  <template id="courseTemplate">
+    <div class="course-form-card">
+      <div class="course-card-header">
+        <h3>Course <span class="course-number"></span></h3>
+        <button type="button" class="remove-course-btn">Remove</button>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Course
+          <select class="course-select">
+  <option value="">Select course</option>
+
+  <option value="English">English</option>
+  <option value="Media Studies">Media Studies</option>
+  <option value="Presentation and Speaking Skills">Presentation and Speaking Skills</option>
+  <option value="Canadian Literature">Canadian Literature</option>
+  <option value="The Writer's Craft">The Writer's Craft</option>
+  <option value="Studies in Literature">Studies in Literature</option>
+  <option value="Business and Technological Communication">Business and Technological Communication</option>
+  <option value="Ontario Secondary School Literacy Course">Ontario Secondary School Literacy Course</option>
+
+  <option value="Mathematics">Mathematics</option>
+  <option value="Principles of Mathematics">Principles of Mathematics</option>
+  <option value="Functions">Functions</option>
+  <option value="Functions and Applications">Functions and Applications</option>
+  <option value="Advanced Functions">Advanced Functions</option>
+  <option value="Calculus and Vectors">Calculus and Vectors</option>
+  <option value="Mathematics of Data Management">Mathematics of Data Management</option>
+
+  <option value="Science">Science</option>
+  <option value="Biology">Biology</option>
+  <option value="Chemistry">Chemistry</option>
+  <option value="Physics">Physics</option>
+  <option value="Environmental Science">Environmental Science</option>
+  <option value="Earth and Space Science">Earth and Space Science</option>
+
+  <option value="Exploring Canadian Geography">Exploring Canadian Geography</option>
+  <option value="Civics and Citizenship">Civics and Citizenship</option>
+  <option value="Canadian History Since World War I">Canadian History Since World War I</option>
+  <option value="Travel and Tourism: A Regional Geographic Perspective">Travel and Tourism: A Regional Geographic Perspective</option>
+  <option value="Understanding Canadian Law">Understanding Canadian Law</option>
+  <option value="The Individual and the Economy">The Individual and the Economy</option>
+  <option value="Canadian and International Law">Canadian and International Law</option>
+  <option value="Analysing Current Economic Issues">Analysing Current Economic Issues</option>
+  <option value="World Issues: A Geographic Analysis">World Issues: A Geographic Analysis</option>
+  <option value="Canada: History, Identity, and Culture">Canada: History, Identity, and Culture</option>
+
+  <option value="Exploring Family Studies">Exploring Family Studies</option>
+  <option value="Food and Nutrition">Food and Nutrition</option>
+  <option value="Introduction to Anthropology, Psychology and Sociology">Introduction to Anthropology, Psychology &amp; Sociology</option>
+  <option value="Families in Canada">Families in Canada</option>
+  <option value="The Challenge and Change in Society">The Challenge and Change in Society</option>
+  <option value="Nutrition and Health">Nutrition and Health</option>
+  <option value="Human Development Throughout the Lifespan">Human Development Throughout the Lifespan</option>
+  <option value="Philosophy: Questions and Theories">Philosophy: Questions and Theories</option>
+  <option value="Food and Culture">Food and Culture</option>
+  <option value="Working with School-Age Children and Adolescents">Working with School-Age Children and Adolescents</option>
+  <option value="Challenge and Change in Society">Challenge and Change in Society</option>
+
+  <option value="Building the entrepreneurial Mindset">Building the entrepreneurial Mindset</option>
+  <option value="Launching a Leading  Business">Launching a Leading Business</option>
+  <option value="Financial Accounting Fundamentals">Financial Accounting Fundamentals</option>
+  <option value="Financial Accounting Principles">Financial Accounting Principles</option>
+  <option value="International Business Fundamentals">International Business Fundamentals</option>
+  <option value="Business Leadership: Management Fundamentals">Business Leadership: Management Fundamentals</option>
+            
+  <!--Option is too long -->
+  <option value="Digital Technology and Innovations in the Changing World">Digital Technology&amp;Innovations in the Changing World</option>
+
+  <option value="Introduction to Computer Science">Introduction to Computer Science</option>
+  <option value="Computer Science">Computer Science</option>
+
+  <option value="Technology and the Skilled Trades">Technology and the Skilled Trades</option>
+  <option value="Communications Technology">Communications Technology</option>
+  <option value="Construction Technology">Construction Technology</option>
+  <option value="Computer Technology">Computer Technology</option>
+  <option value="Computer Engineering Technology">Computer Engineering Technology</option>
+  <option value="Transportation Technology">Transportation Technology</option>
+  <option value="Green Industries">Green Industries</option>
+
+  <option value="Visual Arts">Visual Arts</option>
+  <option value="Drama">Drama</option>
+
+  <option value="Career Studies">Career Studies</option>
+
+  <!--Option is too long -->
+  <option value="Learning Strategies 1: Skills for Success in Secondary School">Learning Strategies 1</option>
+  <!--Option is too long -->
+  <option value="Advanced Learning Strategies: Skills for Success After Secondary School">Advanced Learning Strategies</option>
+ 
+  <option value="English as a Second Language Level 1">English as a Second Language Level 1</option>
+  <option value="English as a Second Language Level 2">English as a Second Language Level 2</option>
+  <option value="English as a Second Language Level 3">English as a Second Language Level 3</option>
+  <option value="English as a Second Language Level 4">English as a Second Language Level 4</option>
+  <option value="English as a Second Language Level 5">English as a Second Language Level 5</option>
+
+  <option value="English Literacy Development Level 1">English Literacy Development Level 1</option>
+  <option value="English Literacy Development Level 2">English Literacy Development Level 2</option>
+  <option value="English Literacy Development Level 3">English Literacy Development Level 3</option>
+  <option value="English Literacy Development Level 4">English Literacy Development Level 4</option>
+  <option value="English Literacy Development Level 5">English Literacy Development Level 5</option> 
+           
+</select>
+        </label>
+
+        <label>
+          Course Code
+          <select class="course-code-select">
+            <option value="">Select course code</option>
+          </select>
+        </label>
+
+        <label>
+          Course Teacher
+          <input type="text" class="course-teacher" placeholder="Teacher name" />
+        </label>
+
+        <label>
+          Percentage Grade
+          <input type="number" class="percentage-grade" placeholder="e.g. 88" />
+        </label>
+
+        <label>
+          Course Median
+          <input type="number" class="course-median" placeholder="e.g. 90" />
+        </label>
+
+        <label>
+          Credit Earned
+          <input type="text" class="credit-earned" placeholder="e.g. 1.00" />
+        </label>
+
+        <label>
+          Classes Missed
+          <input type="number" class="classes-missed" placeholder="e.g. 0" />
+        </label>
+
+        <label>
+          Total Classes
+          <input type="number" class="total-classes" placeholder="e.g. 44" />
+        </label>
+
+        <label>
+          Lates
+          <input type="number" class="lates" placeholder="e.g. 0" />
+        </label>
+      </div>
+
+      <label class="full-width-label">
   Comments / Strengths / Next Steps for Improvement
 
   <select class="course-comments">
